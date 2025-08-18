@@ -4,41 +4,21 @@
 ✅ 本地 Git 仓库已初始化  
 ✅ 所有项目文件已添加到 Git  
 ✅ 初始提交已完成  
+✅ 远程仓库已连接到 https://github.com/suncexiaobawang/WebNoteCollector.git
 
-## 下一步：在 GitHub 上创建仓库
+## 项目已成功连接到 GitHub 仓库
 
-### 步骤 1：创建 GitHub 仓库
-1. 打开浏览器，访问：https://github.com/new
-2. 填写仓库信息：
-   - **Repository name**: `WebNoteCollector`
-   - **Description**: `网页笔记收集器 - 浏览器插件，用于收集和管理网页书签笔记`
-   - **Visibility**: 选择 Public（公开）或 Private（私有）
-3. **重要**：不要勾选以下选项（因为我们已有本地文件）：
-   - ❌ Add a README file
-   - ❌ Add .gitignore
-   - ❌ Choose a license
-4. 点击 **"Create repository"** 按钮
+### 仓库信息
+- **仓库名称**: WebNoteCollector
+- **仓库地址**: https://github.com/suncexiaobawang/WebNoteCollector.git
+- **描述**: 网页笔记收集器 - 浏览器插件，用于收集和管理网页书签笔记
 
-### 步骤 2：获取仓库 URL
-创建完成后，GitHub 会显示仓库页面，复制 HTTPS URL：
-```
-https://github.com/你的用户名/WebNoteCollector.git
-```
-
-### 步骤 3：连接本地仓库到 GitHub
-在项目根目录的终端中执行以下命令：
-
-```bash
-# 添加远程仓库（请替换为你的实际 URL）
-git remote add origin https://github.com/你的用户名/WebNoteCollector.git
-
-# 推送代码到 GitHub
-git branch -M main
-git push -u origin main
-```
-
-### 步骤 4：验证上传
-上传完成后，刷新 GitHub 仓库页面，应该能看到所有项目文件。
+### 已完成的步骤
+1. ✅ 本地 Git 仓库初始化
+2. ✅ 添加远程仓库连接
+3. ✅ 设置主分支为 main
+4. ✅ 解决合并冲突
+5. 🔄 准备推送到远程仓库
 
 ## 项目结构概览
 
@@ -85,4 +65,4 @@ WebNoteCollector/
 ---
 
 **当前版本**: v0.0.2  
-**最后更新**: $(Get-Date -Format "yyyy-MM-dd HH:mm:ss")
+**仓库地址**: https://github.com/suncexiaobawang/WebNoteCollector

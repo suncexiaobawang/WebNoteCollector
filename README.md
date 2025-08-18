@@ -1,208 +1,204 @@
-# WebNoteCollector
+# WebNoteCollector 网页笔记收集器
 
-A powerful browser extension for collecting, organizing, and managing web content with AI-powered tagging and smart organization features.
+> 一个功能强大的浏览器插件，用于收集、管理和组织网页书签笔记
 
-## Features
+## 📖 项目简介
 
-### Core Features
-- **One-Click Bookmarking**: Save web pages instantly with floating collection button
-- **Smart AI Tagging**: Automatic content analysis and intelligent tag generation
-- **Advanced Search**: Full-text search across all saved content
-- **Tag Management**: Organize bookmarks with customizable tags and colors
-- **Content Preview**: View page content without leaving the extension
-- **Notes & Annotations**: Add personal notes to any bookmark
+WebNoteCollector 是一个现代化的浏览器扩展程序，旨在帮助用户高效地收集、整理和管理网页内容。通过智能化的标签系统和直观的用户界面，让网页收藏变得更加简单和有序。
 
-### Premium Features
-- **Deep Content Analysis**: AI-powered content understanding and categorization
-- **Smart Recommendations**: Intelligent tag suggestions based on content
-- **Advanced Export Options**: Multiple export formats and scheduling
-- **Bulk Operations**: Batch editing and management tools
+## ✨ 主要功能
 
-## Installation
+### 🔖 智能书签收集
+- **一键收藏**：点击浮动按钮即可快速收藏当前网页
+- **自动提取**：智能提取网页标题、描述和关键信息
+- **首次使用引导**：新用户友好的欢迎流程
 
-### Development Setup
+### 🏷️ 标签管理系统
+- **灵活标签**：支持自定义标签分类
+- **智能建议**：基于内容的标签推荐
+- **批量操作**：支持批量添加、编辑和删除标签
 
-1. **Clone the repository**
+### 🎨 现代化界面
+- **响应式设计**：适配各种屏幕尺寸
+- **深色模式**：支持明暗主题切换
+- **直观操作**：简洁易用的用户界面
+
+### 🔍 高效搜索
+- **全文搜索**：支持标题、内容、标签搜索
+- **筛选功能**：按标签、日期等条件筛选
+- **快速定位**：快速找到所需内容
+
+## 🚀 技术栈
+
+### 前端技术
+- **React 18** - 现代化的用户界面框架
+- **TypeScript** - 类型安全的开发体验
+- **Tailwind CSS** - 实用优先的CSS框架
+- **Vite** - 快速的构建工具
+
+### 浏览器扩展
+- **Manifest V3** - 最新的扩展程序标准
+- **Chrome Extensions API** - 浏览器原生API
+- **Content Scripts** - 网页内容交互
+- **Background Service Worker** - 后台服务处理
+
+### 开发工具
+- **ESLint** - 代码质量检查
+- **Prettier** - 代码格式化
+- **Git** - 版本控制
+
+## 📁 项目结构
+
+```
+WebNoteCollector/
+├── src/                          # 源代码目录
+│   ├── extension/               # 浏览器插件代码
+│   │   ├── background/         # 后台脚本
+│   │   │   └── background.ts   # Service Worker
+│   │   ├── content/            # 内容脚本
+│   │   │   ├── content.ts      # 主要内容脚本
+│   │   │   └── content.css     # 样式文件
+│   │   ├── popup/              # 弹窗界面
+│   │   │   ├── PopupApp.tsx    # 弹窗主组件
+│   │   │   └── components/     # 弹窗子组件
+│   │   └── options/            # 选项页面
+│   │       ├── options.tsx     # 选项页主组件
+│   │       └── components/     # 选项页子组件
+│   ├── components/             # 共享React组件
+│   ├── hooks/                  # 自定义Hooks
+│   ├── pages/                  # 页面组件
+│   └── config/                 # 配置文件
+│       └── version.ts          # 版本管理
+├── public/                     # 静态资源
+│   ├── icons/                  # 图标文件
+│   └── manifest.json           # 扩展程序清单
+├── 需求/                       # 项目需求文档
+│   ├── 产品需求文档.md         # 详细需求说明
+│   └── 图/                     # 设计图和截图
+├── package.json                # 项目依赖配置
+├── vite.config.ts             # Vite构建配置
+├── tsconfig.json              # TypeScript配置
+└── tailwind.config.js         # Tailwind CSS配置
+```
+
+## 🛠️ 开发环境设置
+
+### 环境要求
+- Node.js >= 18.0.0
+- npm >= 8.0.0
+
+### 安装步骤
+
+1. **克隆仓库**
    ```bash
-   git clone https://github.com/your-username/web-note-collector.git
-   cd web-note-collector
+   git clone https://github.com/你的用户名/WebNoteCollector.git
+   cd WebNoteCollector
    ```
 
-2. **Install dependencies**
+2. **安装依赖**
    ```bash
    npm install
    ```
 
-3. **Build the extension**
+3. **启动开发服务器**
+   ```bash
+   npm run dev
+   ```
+
+4. **构建扩展程序**
    ```bash
    npm run build
    ```
 
-4. **Load in Chrome**
-   - Open Chrome and navigate to `chrome://extensions/`
-   - Enable "Developer mode" in the top right
-   - Click "Load unpacked" and select the `dist` folder
-
-### Production Build
+### 开发命令
 
 ```bash
-npm run build:extension
+# 启动开发服务器
+npm run dev
+
+# 构建生产版本
+npm run build
+
+# 代码检查
+npm run lint
+
+# 类型检查
+npm run type-check
+
+# 预览构建结果
+npm run preview
 ```
 
-## Development
+## 🔧 浏览器安装
 
-### Project Structure
+### Chrome/Edge 安装步骤
 
-```
-src/
-├── extension/
-│   ├── background/          # Service worker scripts
-│   │   └── background.ts
-│   ├── content/             # Content scripts
-│   │   ├── content.ts
-│   │   └── floating-button.ts
-│   ├── popup/               # Extension popup UI
-│   │   ├── components/
-│   │   ├── PopupApp.tsx
-│   │   └── popup.tsx
-│   ├── options/             # Settings page
-│   │   ├── components/
-│   │   ├── OptionsApp.tsx
-│   │   └── options.tsx
-│   └── shared/              # Shared utilities
-│       ├── storage.ts
-│       ├── ai-service.ts
-│       ├── message-handler.ts
-│       └── page-extractor.ts
-├── components/              # Reusable React components
-├── hooks/                   # Custom React hooks
-├── lib/                     # Utility libraries
-└── pages/                   # Additional pages
-```
+1. 构建项目：`npm run build`
+2. 打开浏览器扩展程序页面：`chrome://extensions/`
+3. 开启"开发者模式"
+4. 点击"加载已解压的扩展程序"
+5. 选择项目的 `dist` 目录
 
-### Available Scripts
+## 📋 使用说明
 
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run build:extension` - Build extension for distribution
-- `npm run preview` - Preview production build
-- `npm run lint` - Run ESLint
-- `npm run type-check` - Run TypeScript type checking
+### 基本使用
 
-### Technology Stack
+1. **收藏网页**
+   - 访问任意网页
+   - 点击页面右侧的浮动收藏按钮
+   - 首次使用会显示欢迎对话框
 
-- **Frontend**: React 18 + TypeScript
-- **Styling**: Tailwind CSS
-- **Build Tool**: Vite
-- **Extension API**: Manifest V3
-- **Storage**: IndexedDB + Chrome Storage API
-- **AI Integration**: OpenAI API (Premium)
-- **State Management**: Zustand
-- **Routing**: React Router
+2. **管理书签**
+   - 点击浏览器工具栏的插件图标
+   - 在弹窗中查看、搜索和管理书签
+   - 使用标签进行分类整理
 
-## Usage
+3. **设置选项**
+   - 右键点击插件图标选择"选项"
+   - 或在弹窗中点击设置按钮
+   - 配置个人偏好和标签管理
 
-### Basic Usage
+## 🎯 版本信息
 
-1. **Save a Page**: Click the floating bookmark button or use the popup
-2. **View Bookmarks**: Open the extension popup to browse saved pages
-3. **Search Content**: Use the search bar to find specific bookmarks
-4. **Organize with Tags**: Add tags to categorize your bookmarks
-5. **Add Notes**: Click on any bookmark to add personal notes
+**当前版本**: v0.0.2
 
-### Advanced Features
+### 更新日志
 
-1. **AI Tagging**: Enable AI analysis in settings for automatic tag generation
-2. **Bulk Management**: Use the options page for bulk operations
-3. **Data Export**: Export your data in JSON format from settings
-4. **Custom Tags**: Create and manage custom tag categories
+#### v0.0.2 (2024-12-19)
+- 🐛 修复首次使用逻辑错误
+- 🐛 解决确认对话框后无法打开主页的问题
+- 🐛 修复Service Worker注册失败错误
+- 🐛 解决TypeScript编译错误
+- ✨ 优化首次使用流程和用户体验
 
-## Configuration
+#### v0.0.1 (2024-12-18)
+- 🎉 项目初始化
+- ✨ 基础功能实现
+- 🎨 UI界面设计
 
-### User Settings
+## 🤝 贡献指南
 
-Access settings through the extension popup or options page:
+欢迎贡献代码！请遵循以下步骤：
 
-- **General**: Basic preferences and display options
-- **AI Settings**: Configure AI tagging and analysis (Premium)
-- **Tags**: Manage tag categories and colors
-- **Data**: Import/export and backup options
+1. Fork 本仓库
+2. 创建特性分支：`git checkout -b feature/AmazingFeature`
+3. 提交更改：`git commit -m 'Add some AmazingFeature'`
+4. 推送到分支：`git push origin feature/AmazingFeature`
+5. 提交 Pull Request
 
-### AI Configuration (Premium)
+## 📄 许可证
 
-1. Add your OpenAI API key in settings
-2. Choose analysis depth (title-based vs content-based)
-3. Configure tag generation preferences
-4. Set up automatic categorization rules
+本项目采用 MIT 许可证 - 查看 [LICENSE](LICENSE) 文件了解详情
 
-## API Integration
+## 📞 联系方式
 
-### OpenAI Integration (Premium)
+- 项目链接：[https://github.com/你的用户名/WebNoteCollector](https://github.com/你的用户名/WebNoteCollector)
+- 问题反馈：[Issues](https://github.com/你的用户名/WebNoteCollector/issues)
 
-The extension integrates with OpenAI's API for advanced content analysis:
+## 🙏 致谢
 
-- **Content Analysis**: Extracts key topics and themes
-- **Smart Tagging**: Generates relevant tags based on content
-- **Categorization**: Automatically organizes content by type
-- **Summarization**: Creates concise summaries of long articles
-
-## Privacy & Security
-
-- **Local Storage**: All data stored locally in your browser
-- **No Tracking**: No user analytics or tracking
-- **Secure API**: All API calls use secure HTTPS
-- **Data Control**: Full control over your data with export/import
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-### Development Guidelines
-
-- Follow TypeScript best practices
-- Use Tailwind CSS for styling
-- Write meaningful commit messages
-- Add tests for new features
-- Update documentation as needed
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Support
-
-- **Issues**: Report bugs on [GitHub Issues](https://github.com/your-username/web-note-collector/issues)
-- **Discussions**: Join discussions on [GitHub Discussions](https://github.com/your-username/web-note-collector/discussions)
-- **Email**: Contact us at support@webnote-collector.com
-
-## Roadmap
-
-### Upcoming Features
-
-- [ ] Mobile companion app
-- [ ] Team collaboration features
-- [ ] Advanced search filters
-- [ ] Integration with note-taking apps
-- [ ] Offline reading mode
-- [ ] Custom themes and layouts
-
-### Version History
-
-- **v1.0.0** - Initial release with core features
-- **v1.1.0** - AI tagging and advanced search (Planned)
-- **v1.2.0** - Team features and collaboration (Planned)
-
-## Acknowledgments
-
-- Built with [Vite](https://vitejs.dev/)
-- UI components inspired by [Tailwind UI](https://tailwindui.com/)
-- Icons from [Heroicons](https://heroicons.com/)
-- AI powered by [OpenAI](https://openai.com/)
+感谢所有为这个项目做出贡献的开发者和用户！
 
 ---
 
-**WebNoteCollector** - Collect, Organize, Discover 🚀
+⭐ 如果这个项目对你有帮助，请给它一个星标！
